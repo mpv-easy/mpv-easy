@@ -305,7 +305,7 @@ export function createRender({
 
   return (reactNode: React.ReactNode) => {
     // Error handler for container
-    const throwError = (e: Error) => {
+    const throwError = (e: unknown) => {
       throw e
     }
 

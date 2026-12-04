@@ -392,6 +392,14 @@ jobs:
           latest: true
           fileName: '*'
 
+      - name: "install mpsm"
+        run: |
+          bun i
+          bun run build
+          cd mpv-mpsm
+          bun link
+          mpsm --version
+
       - name: "create dist"
         run: |
           sudo apt install p7zip-full tree -y
@@ -491,10 +499,19 @@ jobs:
           cp ../ffmpeg/ffmpeg.exe ./ffmpeg.exe
           cp ../uosc.conf portable_config/script-opts/uosc.conf
 
-          bun ../mpv-mpsm/src/cli.ts set-config-dir ./portable_config
-          bun ../mpv-mpsm/src/cli.ts install thumbfast autoload
+          mpsm install thumbfast autoload -c ./portable_config
           curl -L -o ./portable_config/scripts/uosc/script.json https://github.com/mpv-easy/mpsm-scripts/releases/latest/download/uosc.json
           zip -r -q ../release/mpv-uosc-windows-full.zip .
+          cd ..
+
+          # material-osc
+          cp -rf mpv-v3-win mpv-material-osc-windows-full
+
+          cd mpv-material-osc-windows-full
+          cp ../yt-dlp.exe ./yt-dlp.exe
+          cp ../ffmpeg/ffmpeg.exe ./ffmpeg.exe
+          mpsm install thumbfast material-osc -c ./portable_config
+          zip -r -q ../release/mpv-material-osc-windows-full.zip .
           cd ..
 
           # modernx https://github.com/cyl0/ModernX
@@ -511,8 +528,7 @@ jobs:
           cp ../modernx.lua portable_config/scripts/ModernX/main.lua
           cp ../Material-Design-Iconic-Font.ttf portable_config/fonts/Material-Design-Iconic-Font.ttf
 
-          bun ../mpv-mpsm/src/cli.ts set-config-dir ./portable_config
-          bun ../mpv-mpsm/src/cli.ts install thumbfast autoload
+          mpsm install thumbfast autoload -c ./portable_config
           curl -L -o ./portable_config/scripts/ModernX/script.json https://github.com/mpv-easy/mpsm-scripts/releases/latest/download/ModernX.cyl0.json
 
           zip -r -q ../release/mpv-modernx-windows-full.zip .
@@ -535,8 +551,7 @@ jobs:
           cp ../modernz.conf portable_config/script-opts/modernz.conf
           cp ../fluent-system-icons.ttf portable_config/fonts/fluent-system-icons.ttf
 
-          bun ../mpv-mpsm/src/cli.ts set-config-dir ./portable_config
-          bun ../mpv-mpsm/src/cli.ts install thumbfast autoload
+          mpsm install thumbfast autoload -c ./portable_config
 
           curl -L -o ./portable_config/scripts/ModernZ/script.json https://github.com/mpv-easy/mpsm-scripts/releases/latest/download/ModernZ.json
           zip -r -q ../release/mpv-modernz-windows-full.zip .
