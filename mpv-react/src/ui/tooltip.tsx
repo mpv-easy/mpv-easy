@@ -10,10 +10,7 @@ export type TooltipProps = {
 }
 
 export type TooltipDirection =
-  | "left-top"
-  | "left-bottom"
-  | "right-top"
-  | "right-bottom"
+  "left-top" | "left-bottom" | "right-top" | "right-bottom"
 export function getDirection(
   x: number,
   y: number,

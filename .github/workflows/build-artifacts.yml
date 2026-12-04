@@ -388,9 +388,9 @@ jobs:
 
       - uses: robinraju/release-downloader@v1
         with:
-          repository: 'ahaoboy/mpv-assets'
+          repository: "ahaoboy/mpv-assets"
           latest: true
-          fileName: '*'
+          fileName: "*"
 
       - name: "install mpsm"
         run: |

@@ -1,0 +1,4 @@
+[fmt]
+# printWidth = 100
+semi = false
+ignorePatterns = ["*.md"]

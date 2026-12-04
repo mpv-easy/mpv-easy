@@ -4,19 +4,16 @@ import { Box } from "./box"
 import type { MpDom, MpDomProps } from "../flex"
 
 export type ButtonCustomProp =
-  | "color"
-  | "backgroundColor"
-  | "borderColor"
-  | "text"
+  "color" | "backgroundColor" | "borderColor" | "text"
 export type ButtonCustomPropHover = `${ButtonCustomProp}Hover`
 export type ButtonCustomPropDisable = `${ButtonCustomProp}Disable`
 export type ButtonCustomPropActive = `${ButtonCustomProp}Active`
 
 export type ButtonProps = {
-  [x in
-    | ButtonCustomPropActive
-    | ButtonCustomPropHover
-    | ButtonCustomPropDisable]: string
+  [
+    x in
+      ButtonCustomPropActive | ButtonCustomPropHover | ButtonCustomPropDisable
+  ]: string
 } & {
   disable: boolean
   active: boolean

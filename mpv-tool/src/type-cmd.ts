@@ -193,12 +193,7 @@ export function rescanExternalFiles(
 export function screenshot(
   ...args: [
     flags?:
-      | "video"
-      | "-"
-      | "window"
-      | "subtitles"
-      | "each-frame"
-      | (string & {}),
+      "video" | "-" | "window" | "subtitles" | "each-frame" | (string & {}),
     legacy?: "unused" | "single" | "each-frame",
   ]
 ): true | undefined {
@@ -304,14 +299,7 @@ export function del(...args: [name?: string]): true | undefined {
 }
 
 export type ChangeListOperation =
-  | "set"
-  | "append"
-  | "add"
-  | "pre"
-  | "clr"
-  | "remove"
-  | "toggle"
-  | "help"
+  "set" | "append" | "add" | "pre" | "clr" | "remove" | "toggle" | "help"
 
 export function changeList(
   ...args: [name?: string, operation?: ChangeListOperation, value?: string]

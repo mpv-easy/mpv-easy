@@ -1502,11 +1502,7 @@ export const InputKeyList = [
 export type InputKey = (typeof InputKeyList)[number]
 
 export type InputKeyBinding =
-  | NumberKey
-  | CtrlKey
-  | PunctuationKey
-  | AlphabetKey
-  | InputKey
+  NumberKey | CtrlKey | PunctuationKey | AlphabetKey | InputKey
 
 export type OptionInfo = Record<
   string,

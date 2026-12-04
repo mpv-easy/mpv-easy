@@ -20,13 +20,7 @@ declare global {
 }
 
 export type LogLevel =
-  | "fatal"
-  | "error"
-  | "warn"
-  | "info"
-  | "v"
-  | "debug"
-  | "trace"
+  "fatal" | "error" | "warn" | "info" | "v" | "debug" | "trace"
 
 export type MpvType = {
   string: string

@@ -853,8 +853,7 @@ export function createMpvMock(
         _table: Record<string, string | number | boolean>,
         _identifier?: string | undefined,
         _on_update?:
-          | ((list: Record<string, boolean | undefined>) => void)
-          | undefined,
+          ((list: Record<string, boolean | undefined>) => void) | undefined,
       ): void => {
         // console.log("read_options not implemented.")
       },
