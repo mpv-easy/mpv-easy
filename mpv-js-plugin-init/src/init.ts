@@ -275,7 +275,7 @@ mp.unregister_idle = (..._args) => {
 mp.enable_messages = (..._args) => {
   // log("enable_messages: " + args.join(", "))
 }
-mp.unregister_script_message = (name: String) => {
+mp.unregister_script_message = (name: string) => {
   // log("unregister_script_message: ", name)
   delete dispatchEventMap[name]
 }

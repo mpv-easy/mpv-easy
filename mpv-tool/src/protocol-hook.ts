@@ -44,6 +44,7 @@ export function setProtocolHook(mpvPath: string, mpvPlayWithPath: string) {
       } catch (e) {
         console.log(`windows setProtocolHook error: ${e}`)
       }
+      break
     }
     default: {
       console.log(`${os} not support setProtocolHook`)

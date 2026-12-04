@@ -241,6 +241,7 @@ function renderNodeToMpv(node: MpDom) {
               break
             }
           }
+          break
         }
         default: {
           throw new Error(

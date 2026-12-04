@@ -613,6 +613,7 @@ export function getDisplayResolution():
       if (s.length === 2) {
         return { width: +s[0], height: +s[1] }
       }
+      break
     }
     case "linux":
     case "darwin":
